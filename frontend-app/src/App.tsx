@@ -14,6 +14,7 @@ import ErrorBoundary from "./components/errorBoundary/ErrorBoundary";
 import ErrorBoundaryFallback from "./components/errorBoundaryFallback/ErrorBoundaryFallback";
 import { ErrorPageLazy } from "./pages/errorPage/ErrorPage.lazy";
 import { PageNotFoundLazy } from "./pages/pageNotFound/PageNotFound.lazy";
+import { ProfilePageLazy } from "./pages/profilePage/ProfilePage.lazy";
 
 const router = createBrowserRouter(
     createRoutesFromElements(
@@ -32,6 +33,7 @@ const router = createBrowserRouter(
                     <Route path={"/book/:id"} element={<BookInfoPageLazy />} />
                     <Route path={"/author/:id"} element={<AuthorPageLazy />} />
                     <Route path={"/login"} element={<LoginPageLazy />} />
+                    <Route path={"/profile"} element={<ProfilePageLazy />} />
                     <Route path={"*"} element={<PageNotFoundLazy />} />
                 </Route>
             </Route>

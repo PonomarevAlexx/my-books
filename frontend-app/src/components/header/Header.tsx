@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import "./style.scss";
 import { Search } from "../search/Search";
 import { useState } from "react";
@@ -10,6 +10,15 @@ export const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
     const isAuth = useAppSelector(selectIsAuth);
     const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        setIsOpen(false);
+
+        await dispatch(logoutThunk());
+
+        navigate("/login", { replace: true });
+    };
 
     return (
         <div className="Header">
@@ -40,16 +49,20 @@ export const Header = () => {
                         Авторы
                     </NavLink>
                     {isAuth ? (
-                        <NavLink
-                            onClick={() => {
-                                setIsOpen(false);
-                                dispatch(logoutThunk());
-                            }}
-                            className={({ isActive }) => (isActive ? "Header-nav-item active" : "Header-nav-item")}
-                            to="/login"
-                        >
-                            Выход
-                        </NavLink>
+                        <>
+                            <NavLink
+                                onClick={() => {
+                                    setIsOpen(false);
+                                }}
+                                className={({ isActive }) => (isActive ? "Header-nav-item active" : "Header-nav-item")}
+                                to="/profile"
+                            >
+                                Профиль
+                            </NavLink>
+                            <button onClick={handleLogout} className="Header-nav-btn">
+                                Выход
+                            </button>
+                        </>
                     ) : (
                         <NavLink
                             onClick={() => {
