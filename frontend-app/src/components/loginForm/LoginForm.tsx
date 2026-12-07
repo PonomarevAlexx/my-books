@@ -7,6 +7,7 @@ import { useAppDispatch } from "@/hooks/hooks";
 
 export const LoginForm = () => {
     const dispatch = useAppDispatch();
+    const name = "Alex";
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
@@ -29,7 +30,7 @@ export const LoginForm = () => {
     };
 
     const handleRegistration = () => {
-        dispatch(registrationThunk({ email, password }));
+        dispatch(registrationThunk({ email, password, name }));
         setEmail("");
         setPassword("");
     };

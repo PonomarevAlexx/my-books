@@ -6,7 +6,7 @@ import { findToken, generateTokens, removeToken, saveToken, validateRefreshToken
 import { UserDto } from "../dtos/user-dto.js";
 import ApiError from "../exceptions/api-error.js";
 
-export async function registrationUser(email, password) {
+export async function registrationUser(email, password, name) {
     const candidate = await UserModel.findOne({ email });
     if (candidate) {
         throw ApiError.BadRequest(`Пользователь с почтовым ящиком ${email} уже существует!`);
@@ -14,7 +14,7 @@ export async function registrationUser(email, password) {
     const hashPassword = await bcrypt.hash(password, 3);
     const activationLink = uuidv4();
 
-    const user = await UserModel.create({ email, password: hashPassword, activationLink });
+    const user = await UserModel.create({ email, password: hashPassword, activationLink, name });
     const mailService = new MailService();
     await mailService.sendActivationMail(email, `${process.env.API_URL}/activate/${activationLink}`);
 

@@ -21,11 +21,11 @@ export const loginThunk = createAsyncThunk<AuthResponse, { email: string; passwo
 
 export const registrationThunk = createAsyncThunk<
     AuthResponse,
-    { email: string; password: string },
+    { email: string; password: string, name:string },
     { rejectValue: string }
->("user/registration", async ({ email, password }, { rejectWithValue }) => {
+>("user/registration", async ({ email, password, name }, { rejectWithValue }) => {
     try {
-        const data = await registration(email, password);
+        const data = await registration(email, password, name);
         localStorage.setItem("token", data.accessToken);
         return data;
     } catch (e) {
